@@ -73,7 +73,9 @@ const T = {
     'settings.changePw': '更新帐号', 'settings.pwChanged': '帐号已更新，请重新登入',
     'client.byProperty': '按房产分组', 'client.allClients': '全部客户', 'client.backToProperties': '← 返回房产列表',
     'client.uncategorized': '未分类', 'client.property': '所属房产', 'client.clientCount': '个客户',
-    'client.selectProperty': '选择房产'
+    'client.selectProperty': '选择房产',
+    'client.deleteProperty': '删除这个房产', 'client.deletePropertyConfirm': '删除这个房产后，里面的客户会变成「未分类」。确定要删除吗？',
+    'client.whatsapp': 'WhatsApp 聊天'
   },
   en: {
     subtitle: 'Property Match & Follow-up',
@@ -142,7 +144,9 @@ const T = {
     'settings.changePw': 'Update Account', 'settings.pwChanged': 'Account updated, please login again',
     'client.byProperty': 'By Property', 'client.allClients': 'All Clients', 'client.backToProperties': '← Back to Properties',
     'client.uncategorized': 'Uncategorized', 'client.property': 'Property', 'client.clientCount': 'client(s)',
-    'client.selectProperty': 'Select Property'
+    'client.selectProperty': 'Select Property',
+    'client.deleteProperty': 'Delete this property', 'client.deletePropertyConfirm': 'Clients under this property will become uncategorized. Delete anyway?',
+    'client.whatsapp': 'WhatsApp Chat'
   }
 };
 
@@ -544,7 +548,11 @@ async function saveProject(id) {
     const proj = properties.find(p => p.name === data.name);
     if (proj && !id) currentPropertyId = proj.id;
   }
-  renderProperties();
+  if (currentPage === 'clients') {
+    renderClients();
+  } else {
+    renderProperties();
+  }
   showToast(lang === 'zh' ? '储存成功' : 'Saved successfully');
 }
 
@@ -677,6 +685,25 @@ function leadTempTag(temp) {
   return `<span class="tag tag-lead-${temp}">${labels[temp] || temp}</span>`;
 }
 
+function waLink(contact) {
+  if (!contact) return '';
+  const num = contact.replace(/[\s\-()]/g, '').replace(/^0/, '60');
+  return `<a href="https://wa.me/${num}" target="_blank" onclick="event.stopPropagation()" title="${t('client.whatsapp')}" class="wa-btn">💬</a>`;
+}
+
+async function deletePropertyFromClients(propId, e) {
+  e.stopPropagation();
+  showConfirm(async () => {
+    for (const c of clients.filter(c => c.propertyId === propId)) {
+      await api('/api/clients/' + c.id, { method: 'PUT', body: { ...c, propertyId: '' } });
+    }
+    await api('/api/properties/' + propId, { method: 'DELETE' });
+    await loadData();
+    renderClients();
+    showToast(lang === 'zh' ? '已删除' : 'Deleted');
+  }, t('client.deletePropertyConfirm'));
+}
+
 function renderClients() {
   const el = document.getElementById('page-clients');
 
@@ -716,7 +743,6 @@ function renderClientPropertyCards(el) {
   // Property rows
   properties.forEach(p => {
     const list = grouped[p.id] || [];
-    if (list.length === 0) return;
     const hotCount = list.filter(c => c.leadTemp === 'hot').length;
     rows.push(`<div class="client-group-row" onclick="currentClientPropertyId='${p.id}';renderClients()">
       <div class="client-group-icon">🏢</div>
@@ -728,6 +754,7 @@ function renderClientPropertyCards(el) {
         ${hotCount > 0 ? `<span class="tag tag-lead-hot" style="font-size:10px">${hotCount} Hot</span>` : ''}
       </div>
       <div class="client-group-count">${list.length}</div>
+      <button class="client-group-delete" onclick="deletePropertyFromClients('${p.id}', event)" title="${t('client.deleteProperty')}">✕</button>
     </div>`);
   });
 
@@ -742,7 +769,11 @@ function renderClientPropertyCards(el) {
     </div>`);
   }
 
-  el.innerHTML = `<div class="client-group-list">${rows.join('')}</div>`;
+  el.innerHTML = `
+    <div style="margin-bottom:12px;display:flex;gap:10px">
+      <button class="btn-primary" onclick="openProjectPanel();currentPage='clients'">${t('add.property')}</button>
+    </div>
+    <div class="client-group-list">${rows.join('')}</div>`;
 }
 
 function renderClientList(el) {
@@ -816,7 +847,7 @@ function renderClientList(el) {
         <td class="checkbox-cell" onclick="event.stopPropagation()"><input type="checkbox" ${selectedItems.has(c.id) ? 'checked' : ''} onchange="toggleSelectClient('${c.id}', this.checked)"></td>
         <td><strong>${c.name || ''}</strong></td>
         <td>${leadTempTag(c.leadTemp || 'warm')}</td>
-        <td>${c.contact || ''}</td>
+        <td>${c.contact || ''} ${waLink(c.contact)}</td>
         <td>${t('source.' + (c.source || 'video'))}</td>
         <td>${c.preferredArea || ''}</td>
         <td class="amount">${c.budgetMin || c.budgetMax ? fmtPrice(c.budgetMin) + ' - ' + fmtPrice(c.budgetMax) : '-'}</td>
@@ -1305,9 +1336,9 @@ function showToast(msg) {
 }
 
 let confirmCallback = null;
-function showConfirm(callback) {
+function showConfirm(callback, msg) {
   confirmCallback = callback;
-  document.getElementById('confirmMsg').textContent = t('confirm.delete');
+  document.getElementById('confirmMsg').textContent = msg || t('confirm.delete');
   document.getElementById('confirmOverlay').classList.add('show');
 }
 function closeConfirm() {
