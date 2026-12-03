@@ -1,0 +1,581 @@
+[
+  {
+    "id": "p001",
+    "name": "Pavilion Embassy",
+    "area": "KLCC",
+    "developer": "Pavilion Group",
+    "type": "new-launch",
+    "highlights": "距离 Pavilion Bukit Jalil 只有 2.5km，楼下有 cafe、7-Eleven，对面是 Bukit Jalil Recreational Park，后面有 Golf & Country Resort。",
+    "status": "available",
+    "createdAt": "2026-11-01T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u001",
+        "typeName": "Type A · 2+1房2卫",
+        "size": 750,
+        "rooms": 2,
+        "bathrooms": 2,
+        "facing": "South",
+        "price": 650000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "适合年轻夫妻或投资出租"
+      },
+      {
+        "id": "u002",
+        "typeName": "Type B · 3房2卫",
+        "size": 969,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "North",
+        "price": 850000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "精装修，有两个停车位，屋主加了湿厨房。"
+      },
+      {
+        "id": "u003",
+        "typeName": "Type C · 3+1房3卫",
+        "size": 1200,
+        "rooms": 4,
+        "bathrooms": 3,
+        "facing": "East",
+        "price": 1100000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "最大户型，角落单位，双面采光"
+      }
+    ]
+  },
+  {
+    "id": "p002",
+    "name": "Sunway Velocity 3",
+    "area": "Cheras",
+    "developer": "Sunway Property",
+    "type": "new-launch",
+    "highlights": "连接 Sunway Velocity Mall，附近有 MRT Cochrane 站，步行 5 分钟到商场。适合年轻专业人士，投资自住两相宜。",
+    "status": "available",
+    "createdAt": "2026-11-02T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u004",
+        "typeName": "Type A · 2房2卫",
+        "size": 850,
+        "rooms": 2,
+        "bathrooms": 2,
+        "facing": "South",
+        "price": 620000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "标准户型，最多人选择"
+      },
+      {
+        "id": "u005",
+        "typeName": "Type B · 3房2卫",
+        "size": 1000,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "North",
+        "price": 780000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "家庭型户型，有阳台"
+      },
+      {
+        "id": "mx759sfyst3",
+        "typeName": "2房2卫",
+        "price": 750000,
+        "size": 698,
+        "rooms": 2,
+        "bathrooms": 2,
+        "facing": "",
+        "status": "available",
+        "notes": "",
+        "floorPlan": "",
+        "videoUrl": ""
+      }
+    ]
+  },
+  {
+    "id": "p003",
+    "name": "The Maple Residence",
+    "area": "Bangsar",
+    "developer": "BRDB",
+    "type": "subsale",
+    "highlights": "Bangsar 成熟社区，走路到 Bangsar Village，邻近国际学校。高楼层无遮挡景观，装修精美，即可入住。",
+    "status": "available",
+    "createdAt": "2026-11-03T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u006",
+        "typeName": "3房3卫",
+        "size": 1300,
+        "rooms": 3,
+        "bathrooms": 3,
+        "facing": "East",
+        "price": 1200000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p004",
+    "name": "Clouthaus",
+    "area": "KLCC",
+    "developer": "Trinity Group",
+    "type": "new-launch",
+    "highlights": "KLCC 黄金地段，步行到 Pavilion KL 和 KLCC Park。设计感强，适合投资收租或自住，租金回报率高。",
+    "status": "available",
+    "createdAt": "2026-11-05T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u007",
+        "typeName": "Type A · 1房1卫",
+        "size": 550,
+        "rooms": 1,
+        "bathrooms": 1,
+        "facing": "West",
+        "price": 580000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "Studio 型单位，适合单身人士或出租"
+      },
+      {
+        "id": "u008",
+        "typeName": "Type B · 2房1卫",
+        "size": 780,
+        "rooms": 2,
+        "bathrooms": 1,
+        "facing": "North",
+        "price": 750000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p005",
+    "name": "Quill Residence",
+    "area": "KLCC",
+    "developer": "Quill Group",
+    "type": "subsale",
+    "highlights": "位于 KLCC 核心区域，双子塔景观，附近有多个商场和餐厅。设施完善，24 小时保安。适合高端自住。",
+    "status": "available",
+    "createdAt": "2026-11-06T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u009",
+        "typeName": "3房2卫",
+        "size": 1100,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "North",
+        "price": 980000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p006",
+    "name": "Radium Adesa",
+    "area": "Bukit Jalil",
+    "developer": "Radium Development",
+    "type": "new-launch",
+    "highlights": "Bukit Jalil 新兴区域，近 Pavilion Bukit Jalil 和 Astaka。价格亲民，适合首购族。有巴士和 LRT 连接。",
+    "status": "available",
+    "createdAt": "2026-11-08T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u010",
+        "typeName": "2房2卫",
+        "size": 750,
+        "rooms": 2,
+        "bathrooms": 2,
+        "facing": "South",
+        "price": 480000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p007",
+    "name": "AT6 Residence",
+    "area": "Setapak",
+    "developer": "Aliran Tiara",
+    "type": "new-launch",
+    "highlights": "Setapak 价格最实惠的新盘之一，邻近 TAR University 和 Wangsa Walk Mall。适合学生租赁投资。",
+    "status": "available",
+    "createdAt": "2026-11-09T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u011",
+        "typeName": "2房1卫",
+        "size": 650,
+        "rooms": 2,
+        "bathrooms": 1,
+        "facing": "East",
+        "price": 380000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p008",
+    "name": "R8 Residence",
+    "area": "Kepong",
+    "developer": "Gamuda Land",
+    "type": "new-launch",
+    "highlights": "Kepong 新地标，邻近 Desa ParkCity 和 1Utama。3 房大空间，适合家庭。设施包括泳池、健身房和儿童游乐场。",
+    "status": "available",
+    "createdAt": "2026-11-10T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u012",
+        "typeName": "3房2卫",
+        "size": 900,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "North",
+        "price": 520000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p009",
+    "name": "Sastra U-Thant",
+    "area": "KLCC",
+    "developer": "Naza TTDI",
+    "type": "subsale",
+    "highlights": "U-Thant 使馆区，低密度高端公寓。每层只有 4 户，安静私密。装修用料讲究，有私人电梯大堂。",
+    "status": "available",
+    "createdAt": "2026-11-12T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u013",
+        "typeName": "4房3卫",
+        "size": 1600,
+        "rooms": 4,
+        "bathrooms": 3,
+        "facing": "East",
+        "price": 1500000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p010",
+    "name": "Pavilion Ceylon",
+    "area": "KLCC",
+    "developer": "Pavilion Group",
+    "type": "new-launch",
+    "highlights": "Ceylon Hill 新地标，邻近 KLCC 和 Bukit Bintang。精装修，酒店式管理，适合投资收租。租金回报约 5-6%。",
+    "status": "available",
+    "createdAt": "2026-11-13T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u014",
+        "typeName": "1房1卫",
+        "size": 720,
+        "rooms": 1,
+        "bathrooms": 1,
+        "facing": "South",
+        "price": 700000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p011",
+    "name": "Armani Hallson",
+    "area": "Bangsar",
+    "developer": "Hallson Development",
+    "type": "new-launch",
+    "highlights": "Bangsar South 新盘，近 Nexus Bangsar South 和 The Horizon。半装修交付，可自定义设计。",
+    "status": "available",
+    "createdAt": "2026-11-14T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u015",
+        "typeName": "3房2卫",
+        "size": 1050,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "West",
+        "price": 950000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p012",
+    "name": "Aster Residence",
+    "area": "Cheras",
+    "developer": "Exsim",
+    "type": "subsale",
+    "highlights": "Cheras 成熟社区，邻近 MRT Taman Connaught 站。已装修，有全套家电。适合即刻入住或出租。",
+    "status": "sold",
+    "createdAt": "2026-11-15T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u016",
+        "typeName": "3房2卫",
+        "size": 820,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "North",
+        "price": 450000,
+        "status": "sold",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p013",
+    "name": "Brunsfield Embassyview",
+    "area": "KLCC",
+    "developer": "Brunsfield",
+    "type": "subsale",
+    "highlights": "安邦路使馆区，永久地契。宽敞 3 房格局，可看 KLCC 夜景。近 Great Eastern Mall 和使馆区餐厅。",
+    "status": "available",
+    "createdAt": "2026-11-16T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u017",
+        "typeName": "3房2卫",
+        "size": 1200,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "East",
+        "price": 1100000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p014",
+    "name": "10 Stonor",
+    "area": "KLCC",
+    "developer": "KSK Group",
+    "type": "subsale",
+    "highlights": "Stonor 路黄金地段，步行到 KLCC。低密度豪华公寓，每层仅 2 户。大阳台可看城市全景。",
+    "status": "available",
+    "createdAt": "2026-11-17T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u018",
+        "typeName": "3房3卫",
+        "size": 1400,
+        "rooms": 3,
+        "bathrooms": 3,
+        "facing": "North",
+        "price": 1350000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p015",
+    "name": "Embassy Row",
+    "area": "KLCC",
+    "developer": "UEM Sunrise",
+    "type": "new-launch",
+    "highlights": "安邦路新盘，使馆区地段。紧凑格局，适合单身或年轻夫妻。近 Intermark Mall 和 Ampang Park MRT。",
+    "status": "available",
+    "createdAt": "2026-11-18T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u019",
+        "typeName": "2房1卫",
+        "size": 800,
+        "rooms": 2,
+        "bathrooms": 1,
+        "facing": "South",
+        "price": 680000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p016",
+    "name": "Connaught Pasar Malam",
+    "area": "Cheras",
+    "developer": "Private",
+    "type": "subsale",
+    "highlights": "就在 Connaught 夜市旁，生活方便。近 MRT 站，交通便利。装修新，附带部分家具。",
+    "status": "available",
+    "createdAt": "2026-11-19T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u020",
+        "typeName": "2房2卫",
+        "size": 700,
+        "rooms": 2,
+        "bathrooms": 2,
+        "facing": "West",
+        "price": 390000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p017",
+    "name": "Tropicana Carrissa",
+    "area": "Petaling Jaya",
+    "developer": "Tropicana Corporation",
+    "type": "new-launch",
+    "highlights": "PJ 区新盘，邻近 Tropicana Gardens Mall 和 MRT Surian 站。宽敞格局，适合家庭。有完善的设施和绿化。",
+    "status": "available",
+    "createdAt": "2026-11-20T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u021",
+        "typeName": "3房2卫",
+        "size": 900,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "East",
+        "price": 550000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p018",
+    "name": "SWNK Houze",
+    "area": "Bukit Bintang",
+    "developer": "SWNK Development",
+    "type": "new-launch",
+    "highlights": "Bukit Jalil 新项目，步行到 Pavilion Bukit Jalil。设计现代感强，适合年轻买家。预计 2028 年完工。",
+    "status": "available",
+    "createdAt": "2026-11-21T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u022",
+        "typeName": "Type A · 2房2卫",
+        "size": 850,
+        "rooms": 2,
+        "bathrooms": 2,
+        "facing": "North",
+        "price": 520000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "标准型，最多人选"
+      },
+      {
+        "id": "u023",
+        "typeName": "Type B · 3房2卫",
+        "size": 1050,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "East",
+        "price": 680000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": "家庭型，有阳台"
+      }
+    ],
+    "coverImage": ""
+  },
+  {
+    "id": "p019",
+    "name": "Laurel Residence",
+    "area": "Bangsar",
+    "developer": "DNP",
+    "type": "subsale",
+    "highlights": "Bangsar 老牌公寓，社区成熟。走路到 Bangsar LRT 站和 Village Grocer。家庭友好环境，有大泳池和花园。",
+    "status": "available",
+    "createdAt": "2026-11-22T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u024",
+        "typeName": "3房2卫",
+        "size": 1000,
+        "rooms": 3,
+        "bathrooms": 2,
+        "facing": "South",
+        "price": 880000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "p020",
+    "name": "Oxley by So Sofitel",
+    "area": "KLCC",
+    "developer": "Oxley Holdings",
+    "type": "new-launch",
+    "highlights": "So Sofitel 酒店品牌管理，KLCC 地段。超豪华装修，可看双子塔。适合高端买家，投资或自住皆可。",
+    "status": "available",
+    "createdAt": "2026-11-23T08:00:00.000Z",
+    "units": [
+      {
+        "id": "u025",
+        "typeName": "3房3卫",
+        "size": 1500,
+        "rooms": 3,
+        "bathrooms": 3,
+        "facing": "North",
+        "price": 1800000,
+        "status": "available",
+        "floorPlan": "",
+        "videoUrl": "",
+        "notes": ""
+      }
+    ]
+  }
+]

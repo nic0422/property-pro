@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.claude/
+CLAUDE.md
+my-workflow.md
+system-blueprint.md
+business-ai-deploy.md
+clean-data/
+00-START-HERE.md

@@ -1,0 +1,61 @@
+{
+  "propertyStatuses": [
+    "available",
+    "reserved",
+    "sold"
+  ],
+  "clientStatuses": [
+    "new",
+    "sent-info",
+    "viewed",
+    "considering",
+    "closed",
+    "lost"
+  ],
+  "clientSources": [
+    "video",
+    "referral",
+    "platform",
+    "walk-in",
+    "other"
+  ],
+  "clientPurposes": [
+    "own-stay",
+    "investment"
+  ],
+  "areas": [
+    "KLCC",
+    "Bangsar",
+    "Cheras",
+    "Bukit Jalil",
+    "Mont Kiara",
+    "Petaling Jaya",
+    "Puchong",
+    "Bukit Bintang",
+    "Bangsar South",
+    "TRX",
+    "Subang Jaya"
+  ],
+  "contentStatuses": [
+    "idea",
+    "scripting",
+    "filming",
+    "editing",
+    "published"
+  ],
+  "contentTypes": [
+    "property",
+    "knowledge",
+    "news",
+    "lifestyle"
+  ],
+  "platforms": [
+    "YouTube",
+    "小红书",
+    "TikTok",
+    "Instagram"
+  ],
+  "persons": [
+    "Nic"
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {"id":"f001","clientId":"c001","date":"2026-11-10","action":"客户从视频来询问 Pavilion Embassy / Client inquired about Pavilion Embassy from video","nextFollowUp":"","createdAt":"2026-11-10T08:00:00.000Z"},
+  {"id":"f002","clientId":"c001","date":"2026-11-12","action":"发了简单资料包（价格、朝向、楼层）/ Sent basic info package","nextFollowUp":"2026-11-15","createdAt":"2026-11-12T08:00:00.000Z"},
+  {"id":"f003","clientId":"c001","date":"2026-11-16","action":"带客户看房，客户很满意格局 / Showed property, client liked the layout","nextFollowUp":"2026-11-20","createdAt":"2026-11-16T08:00:00.000Z"},
+  {"id":"f004","clientId":"c001","date":"2026-11-20","action":"用 Proposal present，客户说要跟太太商量 / Presented Proposal, client needs to discuss with wife","nextFollowUp":"2026-12-04","createdAt":"2026-11-20T08:00:00.000Z"},
+  {"id":"f005","clientId":"c002","date":"2026-11-12","action":"朋友介绍来的，问了需求 / Referred by friend, asked about requirements","nextFollowUp":"","createdAt":"2026-11-12T08:00:00.000Z"},
+  {"id":"f006","clientId":"c002","date":"2026-11-14","action":"发了 Sunway Velocity 3 和 Aster Residence 资料 / Sent info on Sunway Velocity 3 and Aster Residence","nextFollowUp":"2026-11-18","createdAt":"2026-11-14T08:00:00.000Z"},
+  {"id":"f007","clientId":"c002","date":"2026-11-19","action":"带看了两个单位，对 Sunway Velocity 3 比较有兴趣 / Viewed 2 units, more interested in Sunway Velocity 3","nextFollowUp":"2026-12-03","createdAt":"2026-11-19T08:00:00.000Z"},
+  {"id":"f008","clientId":"c003","date":"2026-11-15","action":"PropertyGuru 询问，要 Bangsar 3房近国际学校 / PropertyGuru inquiry, wants 3BR Bangsar near international school","nextFollowUp":"2026-11-18","createdAt":"2026-11-15T08:00:00.000Z"},
+  {"id":"f009","clientId":"c003","date":"2026-11-18","action":"发了 Maple Residence 和 Armani Hallson 资料 / Sent info on Maple Residence and Armani Hallson","nextFollowUp":"2026-12-02","createdAt":"2026-11-18T08:00:00.000Z"},
+  {"id":"f010","clientId":"c005","date":"2026-11-22","action":"视频询问 Bukit Jalil 房源 / Video inquiry about Bukit Jalil properties","nextFollowUp":"2026-11-25","createdAt":"2026-11-22T08:00:00.000Z"},
+  {"id":"f011","clientId":"c005","date":"2026-11-25","action":"发了 Radium Adesa 和 SWNK Houze 资料 / Sent info on Radium Adesa and SWNK Houze","nextFollowUp":"2026-12-03","createdAt":"2026-11-25T08:00:00.000Z"},
+  {"id":"f012","clientId":"c006","date":"2026-11-24","action":"朋友介绍的中国投资者，要 KLCC 高端 / Referred Chinese investor, wants high-end KLCC","nextFollowUp":"2026-11-27","createdAt":"2026-11-24T08:00:00.000Z"},
+  {"id":"f013","clientId":"c006","date":"2026-11-28","action":"视频看了 Sastra U-Thant 和 10 Stonor / Virtual viewing of Sastra U-Thant and 10 Stonor","nextFollowUp":"2026-12-05","createdAt":"2026-11-28T08:00:00.000Z"},
+  {"id":"f014","clientId":"c008","date":"2026-10-15","action":"客户从 PropertyGuru 来 / Client from PropertyGuru","nextFollowUp":"","createdAt":"2026-10-15T08:00:00.000Z"},
+  {"id":"f015","clientId":"c008","date":"2026-10-22","action":"带看 Clouthaus，当场决定购买 / Viewed Clouthaus, decided to buy on the spot","nextFollowUp":"","createdAt":"2026-10-22T08:00:00.000Z"},
+  {"id":"f016","clientId":"c008","date":"2026-10-22","action":"进度改为 closed / Status changed to closed","nextFollowUp":"","createdAt":"2026-10-22T09:00:00.000Z","auto":true},
+  {"id":"f017","clientId":"c009","date":"2026-11-18","action":"看了多个 PJ 视频来询问 / Inquired after watching PJ area videos","nextFollowUp":"2026-11-22","createdAt":"2026-11-18T08:00:00.000Z"},
+  {"id":"f018","clientId":"c009","date":"2026-11-23","action":"发了 Tropicana Carrissa 完整 Proposal / Sent full Proposal for Tropicana Carrissa","nextFollowUp":"2026-12-01","createdAt":"2026-11-23T08:00:00.000Z"}
+]

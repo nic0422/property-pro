@@ -1,0 +1,9 @@
+[
+  {"id":"ct001","title":"Pavilion Embassy 3房单位介绍","type":"property","status":"published","scheduledDate":"2026-11-15","platform":"小红书","script":"今天带大家看 Pavilion Embassy 的 3房单位，969sqft，精装修，距离 Pavilion Bukit Jalil 只有 2.5km...","notes":"反响不错，来了 3 个询问","createdAt":"2026-11-10T08:00:00.000Z"},
+  {"id":"ct002","title":"Sunway Velocity 3 新盘开箱","type":"property","status":"published","scheduledDate":"2026-11-20","platform":"YouTube","script":"Sunway Velocity 3 是 Sunway 在 Cheras 的最新项目，直接连接 Sunway Velocity Mall...","notes":"","createdAt":"2026-11-16T08:00:00.000Z"},
+  {"id":"ct003","title":"KL 2027年值得关注的5个新盘","type":"knowledge","status":"editing","scheduledDate":"2026-12-05","platform":"小红书","script":"2027年 KL 有哪些新盘值得关注？今天帮大家整理了 5 个性价比最高的项目...","notes":"素材已拍完，正在剪辑","createdAt":"2026-11-28T08:00:00.000Z"},
+  {"id":"ct004","title":"SWNK Houze 2房户型全面解析","type":"property","status":"filming","scheduledDate":"2026-12-08","platform":"YouTube","script":"SWNK Houze 位于 Bukit Jalil，步行就能到 Pavilion Bukit Jalil。今天看的是 2房2卫的户型...","notes":"明天去拍","createdAt":"2026-12-01T08:00:00.000Z"},
+  {"id":"ct005","title":"马来西亚买房流程完整指南","type":"knowledge","status":"scripting","scheduledDate":"2026-12-12","platform":"小红书","script":"","notes":"要包括：看房→签 SPA→贷款→律师→交房 的完整流程","createdAt":"2026-12-01T08:00:00.000Z"},
+  {"id":"ct006","title":"Bangsar vs Mont Kiara 怎么选？","type":"knowledge","status":"idea","scheduledDate":"2026-12-15","platform":"YouTube","script":"","notes":"两个都是外国人热门区域，可以从价格、设施、交通、租金比较","createdAt":"2026-12-02T08:00:00.000Z"},
+  {"id":"ct007","title":"2026年12月房市新闻速报","type":"news","status":"idea","scheduledDate":"2026-12-18","platform":"小红书","script":"","notes":"等 12 月中新闻出来再写","createdAt":"2026-12-02T08:00:00.000Z"}
+]

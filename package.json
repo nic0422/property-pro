@@ -1,0 +1,16 @@
+{
+  "name": "property-match-crm",
+  "version": "1.0.0",
+  "description": "房产配对跟进簿 - Property Match & Follow-up CRM",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
