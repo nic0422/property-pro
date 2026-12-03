@@ -158,6 +158,22 @@ const server = http.createServer(async (req, res) => {
       return sendError(res, 'Invalid credentials', 401);
     }
 
+    // Auth - Change credentials
+    if (pathname === '/api/change-credentials' && method === 'POST') {
+      const body = await parseBody(req);
+      if (!body.currentPassword || !body.newUsername || !body.newPassword) return sendError(res, 'All fields required');
+      if (body.newUsername.length < 3) return sendError(res, 'Username must be at least 3 characters');
+      if (body.newPassword.length < 4) return sendError(res, 'Password must be at least 4 characters');
+      const users = readUsers();
+      const idx = users.findIndex(u => u.username === body.currentUsername && u.password === body.currentPassword);
+      if (idx === -1) return sendError(res, 'Current password is wrong', 401);
+      if (body.newUsername !== body.currentUsername && users.find(u => u.username === body.newUsername)) return sendError(res, 'Username already exists', 409);
+      users[idx].username = body.newUsername;
+      users[idx].password = body.newPassword;
+      writeJSON('users.json', users);
+      return sendJSON(res, { ok: true, username: body.newUsername });
+    }
+
     // Auth - Register
     if (pathname === '/api/register' && method === 'POST') {
       const body = await parseBody(req);

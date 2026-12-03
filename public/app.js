@@ -66,7 +66,11 @@ const T = {
     'lead.allTemps': '所有热度',
     'filter.source': '来源', 'filter.allSources': '所有来源', 'filter.allStatuses': '所有进度',
     'filter.purpose': '需求', 'filter.allPurposes': '所有需求',
-    'client.lastContact': '最后联系'
+    'client.lastContact': '最后联系',
+    'settings.account': '帐号设定', 'settings.currentUser': '目前用户名',
+    'settings.newUsername': '新用户名', 'settings.currentPw': '目前密码',
+    'settings.newPw': '新密码', 'settings.confirmPw': '确认新密码',
+    'settings.changePw': '更新帐号', 'settings.pwChanged': '帐号已更新，请重新登入'
   },
   en: {
     subtitle: 'Property Match & Follow-up',
@@ -128,7 +132,11 @@ const T = {
     'lead.allTemps': 'All Temps',
     'filter.source': 'Source', 'filter.allSources': 'All Sources', 'filter.allStatuses': 'All Statuses',
     'filter.purpose': 'Purpose', 'filter.allPurposes': 'All Purposes',
-    'client.lastContact': 'Last Contact'
+    'client.lastContact': 'Last Contact',
+    'settings.account': 'Account Settings', 'settings.currentUser': 'Current Username',
+    'settings.newUsername': 'New Username', 'settings.currentPw': 'Current Password',
+    'settings.newPw': 'New Password', 'settings.confirmPw': 'Confirm New Password',
+    'settings.changePw': 'Update Account', 'settings.pwChanged': 'Account updated, please login again'
   }
 };
 
@@ -1047,7 +1055,21 @@ function renderSettings() {
     { key: 'persons', label: t('settings.persons'), prefix: null }
   ];
 
-  el.innerHTML = sections.map(s => `
+  const currentUser = localStorage.getItem('username') || 'demo';
+  el.innerHTML = `
+    <div class="settings-section" style="border:2px solid var(--primary);border-radius:var(--radius);padding:20px;margin-bottom:24px;background:#f8faff">
+      <h3>🔐 ${t('settings.account')}</h3>
+      <div style="margin-top:12px;display:grid;gap:12px;max-width:400px">
+        <div class="form-group"><label>${t('settings.currentUser')}</label><input id="f-curUser" value="${currentUser}"></div>
+        <div class="form-group"><label>${t('settings.currentPw')} <span class="required">*</span></label><input id="f-curPw" type="password" placeholder="${lang==='zh'?'输入目前密码':'Enter current password'}"></div>
+        <div class="form-group"><label>${t('settings.newUsername')}</label><input id="f-newUser" value="${currentUser}"></div>
+        <div class="form-group"><label>${t('settings.newPw')} <span class="required">*</span></label><input id="f-newPw" type="password" placeholder="${lang==='zh'?'输入新密码':'Enter new password'}"></div>
+        <div class="form-group"><label>${t('settings.confirmPw')}</label><input id="f-confirmPw" type="password" placeholder="${lang==='zh'?'再输入一次新密码':'Confirm new password'}"></div>
+        <div id="pwMsg" style="font-size:13px;display:none"></div>
+        <button class="btn-primary" onclick="changeCredentials()" style="justify-self:start">${t('settings.changePw')}</button>
+      </div>
+    </div>` +
+    sections.map(s => `
     <div class="settings-section">
       <h3>${s.label}</h3>
       <div class="tag-list">${(settings[s.key] || []).map(v => `
@@ -1076,6 +1098,28 @@ async function removeSetting(key, val) {
   settings[key] = settings[key].filter(v => v !== val);
   await api('/api/settings', { method: 'PUT', body: settings });
   renderSettings();
+}
+
+async function changeCredentials() {
+  const curUser = document.getElementById('f-curUser').value.trim();
+  const curPw = document.getElementById('f-curPw').value;
+  const newUser = document.getElementById('f-newUser').value.trim();
+  const newPw = document.getElementById('f-newPw').value;
+  const confirmPw = document.getElementById('f-confirmPw').value;
+  const msgEl = document.getElementById('pwMsg');
+
+  if (!curPw) { msgEl.style.display='block'; msgEl.style.color='var(--danger)'; msgEl.textContent=lang==='zh'?'请输入目前密码':'Enter current password'; return; }
+  if (!newPw) { msgEl.style.display='block'; msgEl.style.color='var(--danger)'; msgEl.textContent=lang==='zh'?'请输入新密码':'Enter new password'; return; }
+  if (newPw !== confirmPw) { msgEl.style.display='block'; msgEl.style.color='var(--danger)'; msgEl.textContent=lang==='zh'?'新密码不一致':'Passwords do not match'; return; }
+
+  const r = await api('/api/change-credentials', { method: 'POST', body: { currentUsername: curUser, currentPassword: curPw, newUsername: newUser, newPassword: newPw } });
+  if (r.error) {
+    msgEl.style.display='block'; msgEl.style.color='var(--danger)';
+    msgEl.textContent = r.error === 'Current password is wrong' ? (lang==='zh'?'目前密码错误':'Current password is wrong') : (r.error === 'Username already exists' ? (lang==='zh'?'用户名已存在':'Username already exists') : r.error);
+  } else {
+    msgEl.style.display='block'; msgEl.style.color='var(--success)'; msgEl.textContent=t('settings.pwChanged');
+    setTimeout(() => { localStorage.removeItem('token'); localStorage.removeItem('username'); location.href='/login.html'; }, 2000);
+  }
 }
 
 // =================== IMPORT / EXPORT ===================
