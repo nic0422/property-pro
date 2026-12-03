@@ -744,17 +744,20 @@ function renderClientPropertyCards(el) {
   properties.forEach(p => {
     const list = grouped[p.id] || [];
     const hotCount = list.filter(c => c.leadTemp === 'hot').length;
-    rows.push(`<div class="client-group-row" onclick="currentClientPropertyId='${p.id}';renderClients()">
-      <div class="client-group-icon">🏢</div>
-      <div class="client-group-info">
-        <div class="client-group-name">${p.name}</div>
-        <div class="client-group-meta">${p.area}${p.developer ? ' · ' + p.developer : ''}</div>
+    rows.push(`<div class="swipe-wrapper" data-pid="${p.id}">
+      <div class="client-group-row">
+        <div class="client-group-icon">🏢</div>
+        <div class="client-group-info">
+          <div class="client-group-name">${p.name}</div>
+          <div class="client-group-meta">${p.area}${p.developer ? ' · ' + p.developer : ''}</div>
+        </div>
+        <div class="client-group-tags">
+          ${hotCount > 0 ? `<span class="tag tag-lead-hot" style="font-size:10px">${hotCount} Hot</span>` : ''}
+        </div>
+        <div class="client-group-count">${list.length}</div>
+        <button class="swipe-hint">◀</button>
       </div>
-      <div class="client-group-tags">
-        ${hotCount > 0 ? `<span class="tag tag-lead-hot" style="font-size:10px">${hotCount} Hot</span>` : ''}
-      </div>
-      <div class="client-group-count">${list.length}</div>
-      <button class="client-group-delete" onclick="deletePropertyFromClients('${p.id}', event)" title="${t('client.deleteProperty')}">✕</button>
+      <button class="swipe-delete" onclick="deletePropertyFromClients('${p.id}', event)">${t('delete')}</button>
     </div>`);
   });
 
@@ -774,6 +777,42 @@ function renderClientPropertyCards(el) {
       <button class="btn-primary" onclick="openProjectPanel();currentPage='clients'">${t('add.property')}</button>
     </div>
     <div class="client-group-list">${rows.join('')}</div>`;
+  // Click & touch swipe support
+  document.querySelectorAll('.swipe-wrapper').forEach(wrapper => {
+    const row = wrapper.querySelector('.client-group-row');
+    const hint = wrapper.querySelector('.swipe-hint');
+    const pid = wrapper.dataset.pid;
+    // Row click navigates into property (but not if hint was clicked)
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.swipe-hint')) return;
+      currentClientPropertyId = pid;
+      renderClients();
+    });
+    // Hint click toggles swipe
+    if (hint) hint.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSwipe(wrapper);
+    });
+    // Touch swipe
+    let startX = 0, currentX = 0, swiping = false;
+    row.addEventListener('touchstart', e => { startX = e.touches[0].clientX; currentX = startX; swiping = true; }, { passive: true });
+    row.addEventListener('touchmove', e => { if (!swiping) return; currentX = e.touches[0].clientX; const dx = currentX - startX; if (dx < -10) row.style.transform = `translateX(${Math.max(dx, -70)}px)`; }, { passive: true });
+    row.addEventListener('touchend', () => { if (!swiping) return; swiping = false; if (currentX - startX < -35) { toggleSwipe(wrapper, true); } else { toggleSwipe(wrapper, false); } currentX = 0; });
+  });
+}
+
+function toggleSwipe(wrapper, forceOpen) {
+  const row = wrapper.querySelector('.client-group-row');
+  const isOpen = wrapper.classList.contains('swiped');
+  // Close all others first
+  document.querySelectorAll('.swipe-wrapper.swiped').forEach(w => {
+    if (w !== wrapper) { w.classList.remove('swiped'); w.querySelector('.client-group-row').style.transform = ''; }
+  });
+  if (forceOpen === true || (forceOpen === undefined && !isOpen)) {
+    wrapper.classList.add('swiped'); row.style.transform = 'translateX(-70px)';
+  } else {
+    wrapper.classList.remove('swiped'); row.style.transform = '';
+  }
 }
 
 function renderClientList(el) {

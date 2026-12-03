@@ -270,9 +270,13 @@ tr.selected{background:#ebf4ff}
 .client-group-meta{font-size:12px;color:var(--text-light);margin-top:2px}
 .client-group-tags{display:flex;gap:6px;flex-shrink:0}
 .client-group-count{font-size:18px;font-weight:700;color:var(--primary);min-width:28px;text-align:right;flex-shrink:0}
-.client-group-delete{background:none;border:none;color:var(--text-light);font-size:16px;cursor:pointer;padding:4px 8px;border-radius:4px;opacity:0;transition:all .2s;flex-shrink:0}
-.client-group-row:hover .client-group-delete{opacity:1}
-.client-group-delete:hover{color:var(--danger);background:#fff5f5}
+/* Swipe to delete */
+.swipe-wrapper{position:relative;overflow:hidden}
+.swipe-wrapper .client-group-row{transition:transform .25s ease;position:relative;z-index:1}
+.swipe-delete{position:absolute;right:0;top:0;bottom:0;width:70px;background:var(--danger);color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:0}
+.swipe-delete:hover{background:#c53030}
+.swipe-hint{background:none;border:none;color:var(--text-light);font-size:13px;opacity:.4;flex-shrink:0;cursor:pointer;padding:12px 10px;transition:opacity .2s}
+.client-group-row:hover .swipe-hint{opacity:.7}
 .wa-btn{text-decoration:none;font-size:15px;margin-left:6px;opacity:.6;transition:opacity .15s}
 .wa-btn:hover{opacity:1}
 
