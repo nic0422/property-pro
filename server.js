@@ -121,8 +121,17 @@ function serveStatic(res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-const DEMO_USER = { username: 'demo', password: 'demo123' };
 const sessions = new Set();
+
+function readUsers() {
+  const p = path.join(DATA_DIR, 'users.json');
+  if (!fs.existsSync(p)) {
+    const defaults = [{ username: 'demo', password: 'demo123', createdAt: new Date().toISOString() }];
+    writeJSON('users.json', defaults);
+    return defaults;
+  }
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
@@ -136,15 +145,33 @@ const server = http.createServer(async (req, res) => {
   if (method === 'OPTIONS') { res.writeHead(200); res.end(); return; }
 
   try {
-    // Auth
+    // Auth - Login
     if (pathname === '/api/login' && method === 'POST') {
       const body = await parseBody(req);
-      if (body.username === DEMO_USER.username && body.password === DEMO_USER.password) {
+      const users = readUsers();
+      const user = users.find(u => u.username === body.username && u.password === body.password);
+      if (user) {
         const token = genId();
         sessions.add(token);
-        return sendJSON(res, { token, username: body.username });
+        return sendJSON(res, { token, username: user.username });
       }
       return sendError(res, 'Invalid credentials', 401);
+    }
+
+    // Auth - Register
+    if (pathname === '/api/register' && method === 'POST') {
+      const body = await parseBody(req);
+      if (!body.username || !body.password) return sendError(res, 'Username and password required');
+      if (body.username.length < 3) return sendError(res, 'Username must be at least 3 characters');
+      if (body.password.length < 4) return sendError(res, 'Password must be at least 4 characters');
+      const users = readUsers();
+      if (users.find(u => u.username === body.username)) return sendError(res, 'Username already exists', 409);
+      const newUser = { username: body.username, password: body.password, createdAt: new Date().toISOString() };
+      users.push(newUser);
+      writeJSON('users.json', users);
+      const token = genId();
+      sessions.add(token);
+      return sendJSON(res, { token, username: newUser.username }, 201);
     }
 
     // Properties

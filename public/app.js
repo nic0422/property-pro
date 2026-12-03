@@ -61,7 +61,12 @@ const T = {
     'empty.content': '还没有内容排程',
     'dash.recent': '最近新增的客户', 'dash.needFollow': '今天要跟进',
     'dash.pipeline': '客户进度分布', 'bulk.selected': '已选', 'bulk.changeStatus': '改进度',
-    required: '必填'
+    required: '必填',
+    'lead.temperature': '客户热度', 'lead.hot': '🔥 Hot', 'lead.warm': '🌤 Warm', 'lead.cold': '❄️ Cold',
+    'lead.allTemps': '所有热度',
+    'filter.source': '来源', 'filter.allSources': '所有来源', 'filter.allStatuses': '所有进度',
+    'filter.purpose': '需求', 'filter.allPurposes': '所有需求',
+    'client.lastContact': '最后联系'
   },
   en: {
     subtitle: 'Property Match & Follow-up',
@@ -118,7 +123,12 @@ const T = {
     'empty.content': 'No content scheduled yet',
     'dash.recent': 'Recent Clients', 'dash.needFollow': 'Follow-up Today',
     'dash.pipeline': 'Client Pipeline', 'bulk.selected': 'selected', 'bulk.changeStatus': 'Change Status',
-    required: 'Required'
+    required: 'Required',
+    'lead.temperature': 'Lead Temp', 'lead.hot': '🔥 Hot', 'lead.warm': '🌤 Warm', 'lead.cold': '❄️ Cold',
+    'lead.allTemps': 'All Temps',
+    'filter.source': 'Source', 'filter.allSources': 'All Sources', 'filter.allStatuses': 'All Statuses',
+    'filter.purpose': 'Purpose', 'filter.allPurposes': 'All Purposes',
+    'client.lastContact': 'Last Contact'
   }
 };
 
@@ -641,12 +651,23 @@ async function deleteProperty(id) {
 }
 
 // =================== CLIENTS ===================
-let clientSearch = '', clientFilter = '';
+let clientSearch = '', clientFilter = '', clientSourceFilter = '', clientTempFilter = '', clientPurposeFilter = '', clientAreaFilter = '';
+
+function leadTempTag(temp) {
+  if (!temp) return '';
+  const labels = { hot: t('lead.hot'), warm: t('lead.warm'), cold: t('lead.cold') };
+  return `<span class="tag tag-lead-${temp}">${labels[temp] || temp}</span>`;
+}
+
 function renderClients() {
   const el = document.getElementById('page-clients');
   let items = [...clients];
   if (clientSearch) items = items.filter(c => (c.name || '').toLowerCase().includes(clientSearch.toLowerCase()) || (c.contact || '').toLowerCase().includes(clientSearch.toLowerCase()));
   if (clientFilter) items = items.filter(c => c.status === clientFilter);
+  if (clientSourceFilter) items = items.filter(c => c.source === clientSourceFilter);
+  if (clientTempFilter) items = items.filter(c => (c.leadTemp || 'warm') === clientTempFilter);
+  if (clientPurposeFilter) items = items.filter(c => c.purpose === clientPurposeFilter);
+  if (clientAreaFilter) items = items.filter(c => c.preferredArea === clientAreaFilter);
 
   if (clients.length === 0) {
     el.innerHTML = `<div class="empty"><div class="icon">👤</div><p>${t('empty.clients')}</p><button class="btn-primary" onclick="openClientPanel()">${t('add.client')}</button></div>`;
@@ -654,6 +675,8 @@ function renderClients() {
   }
 
   const statuses = settings.statuses || [];
+  const sources = settings.sources || [];
+  const areas = settings.areas || [];
 
   el.innerHTML = `
     <div class="bulk-bar ${selectedItems.size > 0 ? 'show' : ''}" id="bulkBar">
@@ -666,23 +689,38 @@ function renderClients() {
     <div class="filters">
       <div class="search-box"><input placeholder="${t('search')}" value="${clientSearch}" oninput="clientSearch=this.value;renderClients()"></div>
       <select class="filter-select" onchange="clientFilter=this.value;renderClients()">
-        <option value="">${t('all')}</option>
+        <option value="">${t('filter.allStatuses')}</option>
         ${statuses.map(s => `<option value="${s}" ${clientFilter===s?'selected':''}>${t('cs.' + s)}</option>`).join('')}
       </select>
+      <select class="filter-select" onchange="clientTempFilter=this.value;renderClients()">
+        <option value="">${t('lead.allTemps')}</option>
+        <option value="hot" ${clientTempFilter==='hot'?'selected':''}>${t('lead.hot')}</option>
+        <option value="warm" ${clientTempFilter==='warm'?'selected':''}>${t('lead.warm')}</option>
+        <option value="cold" ${clientTempFilter==='cold'?'selected':''}>${t('lead.cold')}</option>
+      </select>
+      <select class="filter-select" onchange="clientSourceFilter=this.value;renderClients()">
+        <option value="">${t('filter.allSources')}</option>
+        ${sources.map(s => `<option value="${s}" ${clientSourceFilter===s?'selected':''}>${t('source.' + s)}</option>`).join('')}
+      </select>
+      <select class="filter-select" onchange="clientAreaFilter=this.value;renderClients()">
+        <option value="">${t('filter.allAreas')}</option>
+        ${areas.map(a => `<option value="${a}" ${clientAreaFilter===a?'selected':''}>${a}</option>`).join('')}
+      </select>
     </div>
+    <div class="filter-summary" style="font-size:12px;color:var(--text-light);margin-bottom:8px">${lang === 'zh' ? `共 ${items.length} 个客户` : `${items.length} client(s)`}</div>
     <div class="table-wrap"><table>
       <thead><tr>
         <th class="checkbox-cell"><input type="checkbox" onchange="toggleAllClients(this.checked)"></th>
-        <th>${t('client.name')}</th><th>${t('client.contact')}</th><th>${t('client.source')}</th>
-        <th>${t('client.purpose')}</th><th>${t('client.area')}</th>
+        <th>${t('client.name')}</th><th>${t('lead.temperature')}</th><th>${t('client.contact')}</th>
+        <th>${t('client.source')}</th><th>${t('client.area')}</th>
         <th>${t('prop.price')}</th><th>${t('client.status')}</th>
       </tr></thead>
-      <tbody>${items.map(c => `<tr class="${selectedItems.has(c.id) ? 'selected' : ''}">
-        <td class="checkbox-cell"><input type="checkbox" ${selectedItems.has(c.id) ? 'checked' : ''} onchange="toggleSelectClient('${c.id}', this.checked)"></td>
-        <td><strong style="cursor:pointer" onclick="openClientPanel('${c.id}')">${c.name || ''}</strong></td>
+      <tbody>${items.map(c => `<tr class="client-row ${selectedItems.has(c.id) ? 'selected' : ''}" onclick="openClientPanel('${c.id}')" style="cursor:pointer">
+        <td class="checkbox-cell" onclick="event.stopPropagation()"><input type="checkbox" ${selectedItems.has(c.id) ? 'checked' : ''} onchange="toggleSelectClient('${c.id}', this.checked)"></td>
+        <td><strong>${c.name || ''}</strong></td>
+        <td>${leadTempTag(c.leadTemp || 'warm')}</td>
         <td>${c.contact || ''}</td>
         <td>${t('source.' + (c.source || 'video'))}</td>
-        <td>${t('purpose.' + (c.purpose || 'own-stay'))}</td>
         <td>${c.preferredArea || ''}</td>
         <td class="amount">${c.budgetMin || c.budgetMax ? fmtPrice(c.budgetMin) + ' - ' + fmtPrice(c.budgetMax) : '-'}</td>
         <td>${statusTag(c.status || 'new')}</td>
@@ -772,6 +810,16 @@ function clientFormHTML(item, areas, sources, statuses) {
         <select id="f-purpose"><option value="own-stay" ${item?.purpose==='own-stay'?'selected':''}>${t('purpose.own-stay')}</option><option value="investment" ${item?.purpose==='investment'?'selected':''}>${t('purpose.investment')}</option></select></div>
     </div>
     <div class="form-row">
+      <div class="form-group"><label>${t('lead.temperature')}</label>
+        <select id="f-leadTemp">
+          <option value="hot" ${item?.leadTemp==='hot'?'selected':''}>${t('lead.hot')}</option>
+          <option value="warm" ${!item?.leadTemp||item?.leadTemp==='warm'?'selected':''}>${t('lead.warm')}</option>
+          <option value="cold" ${item?.leadTemp==='cold'?'selected':''}>${t('lead.cold')}</option>
+        </select></div>
+      <div class="form-group"><label>${t('client.status')}</label>
+        <select id="f-cstatus">${statuses.map(s => `<option value="${s}" ${item?.status===s?'selected':''}>${t('cs.' + s)}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-row">
       <div class="form-group"><label>${t('client.budgetMin')}</label><input id="f-budgetMin" type="number" value="${item?.budgetMin || ''}"></div>
       <div class="form-group"><label>${t('client.budgetMax')}</label><input id="f-budgetMax" type="number" value="${item?.budgetMax || ''}"></div>
     </div>
@@ -780,8 +828,6 @@ function clientFormHTML(item, areas, sources, statuses) {
         <select id="f-carea">${areas.map(a => `<option ${item?.preferredArea===a?'selected':''}>${a}</option>`).join('')}<option value="__other">${lang === 'zh' ? '其他...' : 'Other...'}</option></select></div>
       <div class="form-group"><label>${t('client.rooms')}</label><input id="f-crooms" type="number" value="${item?.preferredRooms || ''}"></div>
     </div>
-    <div class="form-group"><label>${t('client.status')}</label>
-      <select id="f-cstatus">${statuses.map(s => `<option value="${s}" ${item?.status===s?'selected':''}>${t('cs.' + s)}</option>`).join('')}</select></div>
     <div class="form-group"><label>${t('client.notes')}</label><textarea id="f-cnotes" rows="3">${item?.notes || ''}</textarea></div>`;
 }
 
@@ -798,6 +844,7 @@ async function saveClient(id) {
     contact: document.getElementById('f-contact').value.trim(),
     source: document.getElementById('f-source').value,
     purpose: document.getElementById('f-purpose').value,
+    leadTemp: document.getElementById('f-leadTemp').value,
     budgetMin: parseFloat(document.getElementById('f-budgetMin').value) || 0,
     budgetMax: parseFloat(document.getElementById('f-budgetMax').value) || 0,
     preferredArea: areaVal === '__other' ? prompt(lang === 'zh' ? '请输入地区：' : 'Enter area:') : areaVal,

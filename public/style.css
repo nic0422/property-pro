@@ -89,6 +89,11 @@ tr.selected{background:#ebf4ff}
 .tag-property{background:#ebf8ff;color:#2b6cb0}
 .tag-knowledge{background:#feebc8;color:#c05621}
 .tag-news{background:#e9d8fd;color:#6b46c1}
+.tag-lead-hot{background:#fed7d7;color:#c53030;font-weight:700}
+.tag-lead-warm{background:#fefcbf;color:#975a16}
+.tag-lead-cold{background:#bee3f8;color:#2a4365}
+.client-row:hover{background:#f0f4f8 !important}
+.tag-reserved{background:#fefcbf;color:#975a16}
 
 /* Right Panel */
 .panel-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:90}
