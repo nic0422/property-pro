@@ -70,7 +70,10 @@ const T = {
     'settings.account': '帐号设定', 'settings.currentUser': '目前用户名',
     'settings.newUsername': '新用户名', 'settings.currentPw': '目前密码',
     'settings.newPw': '新密码', 'settings.confirmPw': '确认新密码',
-    'settings.changePw': '更新帐号', 'settings.pwChanged': '帐号已更新，请重新登入'
+    'settings.changePw': '更新帐号', 'settings.pwChanged': '帐号已更新，请重新登入',
+    'client.byProperty': '按房产分组', 'client.allClients': '全部客户', 'client.backToProperties': '← 返回房产列表',
+    'client.uncategorized': '未分类', 'client.property': '所属房产', 'client.clientCount': '个客户',
+    'client.selectProperty': '选择房产'
   },
   en: {
     subtitle: 'Property Match & Follow-up',
@@ -136,7 +139,10 @@ const T = {
     'settings.account': 'Account Settings', 'settings.currentUser': 'Current Username',
     'settings.newUsername': 'New Username', 'settings.currentPw': 'Current Password',
     'settings.newPw': 'New Password', 'settings.confirmPw': 'Confirm New Password',
-    'settings.changePw': 'Update Account', 'settings.pwChanged': 'Account updated, please login again'
+    'settings.changePw': 'Update Account', 'settings.pwChanged': 'Account updated, please login again',
+    'client.byProperty': 'By Property', 'client.allClients': 'All Clients', 'client.backToProperties': '← Back to Properties',
+    'client.uncategorized': 'Uncategorized', 'client.property': 'Property', 'client.clientCount': 'client(s)',
+    'client.selectProperty': 'Select Property'
   }
 };
 
@@ -195,6 +201,7 @@ document.querySelectorAll('.nav-item').forEach(item => {
 function navigateTo(page) {
   currentPage = page;
   if (page !== 'properties') currentPropertyId = null;
+  if (page !== 'clients') currentClientPropertyId = null;
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
   document.getElementById('page-' + page).style.display = '';
@@ -215,12 +222,14 @@ function updateTopbarActions() {
       ${langBtn}`;
   } else if (currentPage === 'properties' && currentPropertyId) {
     actions.innerHTML = langBtn;
-  } else if (currentPage === 'clients') {
+  } else if (currentPage === 'clients' && currentClientPropertyId !== null) {
     actions.innerHTML = `
       <button class="btn-secondary btn-sm" onclick="openImport('clients')">${t('import')}</button>
       <button class="btn-secondary btn-sm" onclick="exportData('clients')">${t('export')}</button>
       <button class="btn-primary" onclick="openClientPanel()">${t('add.client')}</button>
       ${langBtn}`;
+  } else if (currentPage === 'clients') {
+    actions.innerHTML = langBtn;
   } else if (currentPage === 'content') {
     actions.innerHTML = `
       <button class="btn-primary" onclick="openContentPanel()">${t('add.content')}</button>
@@ -660,6 +669,7 @@ async function deleteProperty(id) {
 
 // =================== CLIENTS ===================
 let clientSearch = '', clientFilter = '', clientSourceFilter = '', clientTempFilter = '', clientPurposeFilter = '', clientAreaFilter = '';
+let currentClientPropertyId = null;
 
 function leadTempTag(temp) {
   if (!temp) return '';
@@ -669,7 +679,83 @@ function leadTempTag(temp) {
 
 function renderClients() {
   const el = document.getElementById('page-clients');
+
+  if (clients.length === 0) {
+    el.innerHTML = `<div class="empty"><div class="icon">👤</div><p>${t('empty.clients')}</p><button class="btn-primary" onclick="openClientPanel()">${t('add.client')}</button></div>`;
+    updateTopbarActions();
+    return;
+  }
+
+  if (currentClientPropertyId === null) {
+    renderClientPropertyCards(el);
+  } else {
+    renderClientList(el);
+  }
+  updateTopbarActions();
+}
+
+function renderClientPropertyCards(el) {
+  const grouped = {};
+  clients.forEach(c => {
+    const pid = c.propertyId || '__none';
+    if (!grouped[pid]) grouped[pid] = [];
+    grouped[pid].push(c);
+  });
+
+  const rows = [];
+
+  // "All Clients" row
+  rows.push(`<div class="client-group-row" onclick="currentClientPropertyId='__all';renderClients()">
+    <div class="client-group-icon">👥</div>
+    <div class="client-group-info">
+      <div class="client-group-name">${t('client.allClients')}</div>
+    </div>
+    <div class="client-group-count">${clients.length}</div>
+  </div>`);
+
+  // Property rows
+  properties.forEach(p => {
+    const list = grouped[p.id] || [];
+    if (list.length === 0) return;
+    const hotCount = list.filter(c => c.leadTemp === 'hot').length;
+    rows.push(`<div class="client-group-row" onclick="currentClientPropertyId='${p.id}';renderClients()">
+      <div class="client-group-icon">🏢</div>
+      <div class="client-group-info">
+        <div class="client-group-name">${p.name}</div>
+        <div class="client-group-meta">${p.area}${p.developer ? ' · ' + p.developer : ''}</div>
+      </div>
+      <div class="client-group-tags">
+        ${hotCount > 0 ? `<span class="tag tag-lead-hot" style="font-size:10px">${hotCount} Hot</span>` : ''}
+      </div>
+      <div class="client-group-count">${list.length}</div>
+    </div>`);
+  });
+
+  // Uncategorized row
+  if (grouped['__none'] && grouped['__none'].length > 0) {
+    rows.push(`<div class="client-group-row" onclick="currentClientPropertyId='__none';renderClients()">
+      <div class="client-group-icon">📋</div>
+      <div class="client-group-info">
+        <div class="client-group-name">${t('client.uncategorized')}</div>
+      </div>
+      <div class="client-group-count">${grouped['__none'].length}</div>
+    </div>`);
+  }
+
+  el.innerHTML = `<div class="client-group-list">${rows.join('')}</div>`;
+}
+
+function renderClientList(el) {
   let items = [...clients];
+
+  // Filter by selected property
+  if (currentClientPropertyId === '__none') {
+    items = items.filter(c => !c.propertyId);
+  } else if (currentClientPropertyId !== '__all') {
+    items = items.filter(c => c.propertyId === currentClientPropertyId);
+  }
+
+  // Apply other filters
   if (clientSearch) items = items.filter(c => (c.name || '').toLowerCase().includes(clientSearch.toLowerCase()) || (c.contact || '').toLowerCase().includes(clientSearch.toLowerCase()));
   if (clientFilter) items = items.filter(c => c.status === clientFilter);
   if (clientSourceFilter) items = items.filter(c => c.source === clientSourceFilter);
@@ -677,16 +763,19 @@ function renderClients() {
   if (clientPurposeFilter) items = items.filter(c => c.purpose === clientPurposeFilter);
   if (clientAreaFilter) items = items.filter(c => c.preferredArea === clientAreaFilter);
 
-  if (clients.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">👤</div><p>${t('empty.clients')}</p><button class="btn-primary" onclick="openClientPanel()">${t('add.client')}</button></div>`;
-    return;
-  }
+  const propName = currentClientPropertyId === '__all' ? t('client.allClients')
+    : currentClientPropertyId === '__none' ? t('client.uncategorized')
+    : (properties.find(p => p.id === currentClientPropertyId)?.name || '');
 
   const statuses = settings.statuses || [];
   const sources = settings.sources || [];
   const areas = settings.areas || [];
 
   el.innerHTML = `
+    <div style="margin-bottom:16px">
+      <button class="btn-secondary" onclick="currentClientPropertyId=null;clientSearch='';clientFilter='';clientSourceFilter='';clientTempFilter='';clientPurposeFilter='';clientAreaFilter='';renderClients()">${t('client.backToProperties')}</button>
+      <span style="font-size:16px;font-weight:600;margin-left:12px">${propName}</span>
+    </div>
     <div class="bulk-bar ${selectedItems.size > 0 ? 'show' : ''}" id="bulkBar">
       <span>${selectedItems.size} ${t('bulk.selected')}</span>
       <select onchange="bulkChangeStatus(this.value);this.value=''">
@@ -798,6 +887,11 @@ async function openClientPanel(id) {
   } else {
     document.getElementById('panelTabsContainer').innerHTML = '';
     document.getElementById('panelBody').innerHTML = clientFormHTML(null, areas, sources, statuses);
+    // Pre-select property if adding from a property view
+    if (currentClientPropertyId && currentClientPropertyId !== '__all' && currentClientPropertyId !== '__none') {
+      const propSelect = document.getElementById('f-propertyId');
+      if (propSelect) propSelect.value = currentClientPropertyId;
+    }
   }
 
   document.getElementById('panelFooter').innerHTML = `
@@ -809,6 +903,11 @@ async function openClientPanel(id) {
 
 function clientFormHTML(item, areas, sources, statuses) {
   return `
+    <div class="form-group"><label>${t('client.property')}</label>
+      <select id="f-propertyId">
+        <option value="">${t('client.selectProperty')}</option>
+        ${properties.map(p => `<option value="${p.id}" ${item?.propertyId===p.id?'selected':''}>${p.name} (${p.area})</option>`).join('')}
+      </select></div>
     <div class="form-group"><label>${t('client.name')} <span class="required">*</span></label><input id="f-cname" value="${item?.name || ''}"></div>
     <div class="form-group"><label>${t('client.contact')} <span class="required">*</span></label><input id="f-contact" value="${item?.contact || ''}"></div>
     <div class="form-row">
@@ -848,6 +947,7 @@ function switchTab(tab) {
 async function saveClient(id) {
   const areaVal = document.getElementById('f-carea').value;
   const data = {
+    propertyId: document.getElementById('f-propertyId').value || '',
     name: document.getElementById('f-cname').value.trim(),
     contact: document.getElementById('f-contact').value.trim(),
     source: document.getElementById('f-source').value,

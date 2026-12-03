@@ -12,7 +12,8 @@
     "status": "",
     "notes": "看了 Pavilion Embassy 的视频来询问，已看房一次，说要跟太太商量",
     "createdAt": "2026-11-10T08:00:00.000Z",
-    "leadTemp": "hot"
+    "leadTemp": "hot",
+    "propertyId": "p001"
   },
   {
     "id": "c002",
@@ -26,7 +27,8 @@
     "preferredRooms": 2,
     "status": "viewed",
     "notes": "朋友介绍来的，想买来出租，关注租金回报率",
-    "createdAt": "2026-11-12T08:00:00.000Z"
+    "createdAt": "2026-11-12T08:00:00.000Z",
+    "propertyId": "p002"
   },
   {
     "id": "c003",
@@ -40,7 +42,8 @@
     "preferredRooms": 3,
     "status": "sent-info",
     "notes": "从 PropertyGuru 来的，家庭有两个小孩，需要近国际学校",
-    "createdAt": "2026-11-15T08:00:00.000Z"
+    "createdAt": "2026-11-15T08:00:00.000Z",
+    "propertyId": "p003"
   },
   {
     "id": "c004",
@@ -54,7 +57,8 @@
     "preferredRooms": 2,
     "status": "new",
     "notes": "看了 AT6 的视频来问，刚毕业想买第一间房投资",
-    "createdAt": "2026-11-20T08:00:00.000Z"
+    "createdAt": "2026-11-20T08:00:00.000Z",
+    "propertyId": "p007"
   },
   {
     "id": "c005",
@@ -68,7 +72,8 @@
     "preferredRooms": 2,
     "status": "sent-info",
     "notes": "想住近 Pavilion Bukit Jalil，年轻夫妻没有小孩",
-    "createdAt": "2026-11-22T08:00:00.000Z"
+    "createdAt": "2026-11-22T08:00:00.000Z",
+    "propertyId": "p006"
   },
   {
     "id": "c006",
@@ -82,7 +87,8 @@
     "preferredRooms": 3,
     "status": "viewed",
     "notes": "从中国来的投资者，长期看好 KL 市场，想买 KLCC 高端单位",
-    "createdAt": "2026-11-24T08:00:00.000Z"
+    "createdAt": "2026-11-24T08:00:00.000Z",
+    "propertyId": "p001"
   },
   {
     "id": "c007",
@@ -96,7 +102,8 @@
     "preferredRooms": 3,
     "status": "new",
     "notes": "家庭主妇，需要 3 房给孩子，预算有限",
-    "createdAt": "2026-11-25T08:00:00.000Z"
+    "createdAt": "2026-11-25T08:00:00.000Z",
+    "propertyId": "p008"
   },
   {
     "id": "c008",
@@ -110,7 +117,8 @@
     "preferredRooms": 2,
     "status": "closed",
     "notes": "已购买 Clouthaus 2房单位，准备出租",
-    "createdAt": "2026-10-15T08:00:00.000Z"
+    "createdAt": "2026-10-15T08:00:00.000Z",
+    "propertyId": "p004"
   },
   {
     "id": "c009",
@@ -124,7 +132,8 @@
     "preferredRooms": 3,
     "status": "considering",
     "notes": "看了多个 PJ 区的视频，对 Tropicana Carrissa 有兴趣",
-    "createdAt": "2026-11-18T08:00:00.000Z"
+    "createdAt": "2026-11-18T08:00:00.000Z",
+    "propertyId": "p017"
   },
   {
     "id": "c010",
@@ -138,7 +147,8 @@
     "preferredRooms": 2,
     "status": "lost",
     "notes": "最终选了别家中介的单位",
-    "createdAt": "2026-10-20T08:00:00.000Z"
+    "createdAt": "2026-10-20T08:00:00.000Z",
+    "propertyId": "p002"
   },
   {
     "id": "c011",
@@ -152,7 +162,8 @@
     "preferredRooms": 2,
     "status": "sent-info",
     "notes": "新加坡人，想在 KL 买投资房，远程看房",
-    "createdAt": "2026-11-28T08:00:00.000Z"
+    "createdAt": "2026-11-28T08:00:00.000Z",
+    "propertyId": "p003"
   },
   {
     "id": "c012",
