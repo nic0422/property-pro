@@ -392,6 +392,36 @@ const server = http.createServer(async (req, res) => {
       return sendJSON(res, { ok: true });
     }
 
+    // Calendar events
+    if (pathname === '/api/calendar' && method === 'GET') {
+      return sendJSON(res, readJSON('calendar.json'));
+    }
+    if (pathname === '/api/calendar' && method === 'POST') {
+      const body = await parseBody(req);
+      const items = readJSON('calendar.json');
+      const item = { id: genId(), date: body.date, text: body.text || '', createdAt: new Date().toISOString() };
+      items.push(item);
+      writeJSON('calendar.json', items);
+      return sendJSON(res, item, 201);
+    }
+    if (pathname.startsWith('/api/calendar/') && method === 'PUT') {
+      const id = pathname.split('/')[3];
+      const body = await parseBody(req);
+      const items = readJSON('calendar.json');
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return sendError(res, 'Not found', 404);
+      items[idx] = { ...items[idx], ...body };
+      writeJSON('calendar.json', items);
+      return sendJSON(res, items[idx]);
+    }
+    if (pathname.startsWith('/api/calendar/') && method === 'DELETE') {
+      const id = pathname.split('/')[3];
+      let items = readJSON('calendar.json');
+      items = items.filter(i => i.id !== id);
+      writeJSON('calendar.json', items);
+      return sendJSON(res, { ok: true });
+    }
+
     // Settings
     if (pathname === '/api/settings' && method === 'GET') {
       return sendJSON(res, readSettings());

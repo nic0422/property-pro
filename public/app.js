@@ -76,7 +76,10 @@ const T = {
     'client.selectProperty': '选择房产',
     'client.deleteProperty': '删除这个房产', 'client.deletePropertyConfirm': '删除这个房产后，里面的客户会变成「未分类」。确定要删除吗？',
     'client.whatsapp': 'WhatsApp 聊天',
-    'todo.title': '待办事项', 'todo.add': '新增任务...', 'todo.empty': '没有待办事项，加一个吧 ✌️'
+    'todo.title': '待办事项', 'todo.add': '新增任务...', 'todo.empty': '没有待办事项，加一个吧 ✌️',
+    'cal.title': '日历', 'cal.today': '今天',
+    'cal.mon': '一', 'cal.tue': '二', 'cal.wed': '三', 'cal.thu': '四', 'cal.fri': '五', 'cal.sat': '六', 'cal.sun': '日',
+    'cal.addEvent': '新增事项...', 'cal.noEvents': '这天没有事项'
   },
   en: {
     subtitle: 'Property Match & Follow-up',
@@ -148,7 +151,10 @@ const T = {
     'client.selectProperty': 'Select Property',
     'client.deleteProperty': 'Delete this property', 'client.deletePropertyConfirm': 'Clients under this property will become uncategorized. Delete anyway?',
     'client.whatsapp': 'WhatsApp Chat',
-    'todo.title': 'To-Do List', 'todo.add': 'Add a task...', 'todo.empty': 'No tasks yet, add one ✌️'
+    'todo.title': 'To-Do List', 'todo.add': 'Add a task...', 'todo.empty': 'No tasks yet, add one ✌️',
+    'cal.title': 'Calendar', 'cal.today': 'Today',
+    'cal.mon': 'Mon', 'cal.tue': 'Tue', 'cal.wed': 'Wed', 'cal.thu': 'Thu', 'cal.fri': 'Fri', 'cal.sat': 'Sat', 'cal.sun': 'Sun',
+    'cal.addEvent': 'Add event...', 'cal.noEvents': 'No events on this day'
   }
 };
 
@@ -263,6 +269,12 @@ function statusTag(s, type = 'cs') { return `<span class="tag tag-${s}">${t(type
 function typeTag(s, prefix) { return `<span class="tag tag-${s}">${t(prefix + '.' + s)}</span>`; }
 
 // =================== DASHBOARD ===================
+let calYear, calMonth, calEvents = [];
+function initCalDate() {
+  const now = new Date();
+  if (calYear === undefined) { calYear = now.getFullYear(); calMonth = now.getMonth(); }
+}
+
 async function renderDashboard() {
   const stats = await api('/api/stats');
   const el = document.getElementById('page-dashboard');
@@ -270,7 +282,11 @@ async function renderDashboard() {
   if (stats.needFollowUp > 0) { badge.textContent = stats.needFollowUp; badge.style.display = ''; }
   else { badge.style.display = 'none'; }
 
-  const todos = await api('/api/todos');
+  const [todos, events] = await Promise.all([api('/api/todos'), api('/api/calendar')]);
+  calEvents = events;
+  initCalDate();
+
+  const calHtml = buildCalendar(calYear, calMonth, calEvents);
 
   el.innerHTML = `
     <div class="stats">
@@ -279,6 +295,9 @@ async function renderDashboard() {
       <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="stat-icon">🎉</div><div class="stat-info"><div class="label">${t('stat.closed')}</div><div class="value success">${stats.closedClients}</div></div></div>
       <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="stat-icon">🔔</div><div class="stat-info"><div class="label">${t('stat.followup')}</div><div class="value ${stats.needFollowUp > 0 ? 'danger' : ''}">${stats.needFollowUp}</div></div></div>
       <div class="stat-card clickable" onclick="navigateTo('content')"><div class="stat-icon">🎬</div><div class="stat-info"><div class="label">${t('stat.content')}</div><div class="value warning">${stats.contentDraft}</div></div></div>
+    </div>
+    <div class="chart-section cal-section">
+      ${calHtml}
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div class="chart-section">
@@ -326,6 +345,108 @@ async function editTodo(id, text) {
 async function deleteTodo(id) {
   await api('/api/todos/' + id, { method: 'DELETE' });
   renderDashboard();
+}
+
+// =================== CALENDAR ===================
+function buildCalendar(year, month, events) {
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const startOffset = (firstDay === 0 ? 6 : firstDay - 1);
+
+  const monthNames = lang === 'zh'
+    ? ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月']
+    : ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  const days = [t('cal.mon'), t('cal.tue'), t('cal.wed'), t('cal.thu'), t('cal.fri'), t('cal.sat'), t('cal.sun')];
+
+  let cells = '';
+  for (let i = 0; i < startOffset; i++) cells += '<div class="cal-cell empty"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvents = events.filter(e => e.date === dateStr);
+    const isToday = dateStr === todayStr;
+    const hasEvents = dayEvents.length > 0;
+    cells += `<div class="cal-cell${isToday ? ' today' : ''}${hasEvents ? ' has-events' : ''}" onclick="openCalDay('${dateStr}')">
+      <span class="cal-day">${d}</span>
+      ${hasEvents ? `<div class="cal-dots">${dayEvents.slice(0,3).map(() => '<span class="cal-dot"></span>').join('')}</div>` : ''}
+    </div>`;
+  }
+
+  return `<div class="cal-header">
+    <h3>📅 ${t('cal.title')}</h3>
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+      <span class="cal-month">${monthNames[month]} ${year}</span>
+      <button class="cal-nav-btn" onclick="calNext()">›</button>
+      <button class="cal-today-btn" onclick="calToday()">${t('cal.today')}</button>
+    </div>
+  </div>
+  <div class="cal-grid">
+    ${days.map(d => `<div class="cal-weekday">${d}</div>`).join('')}
+    ${cells}
+  </div>
+  <div id="calDayPanel"></div>`;
+}
+
+function calPrev() { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalOnly(); }
+function calNext() { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalOnly(); }
+function calToday() { const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth(); renderCalOnly(); }
+
+async function renderCalOnly() {
+  calEvents = await api('/api/calendar');
+  const section = document.querySelector('.cal-section');
+  if (section) section.innerHTML = buildCalendar(calYear, calMonth, calEvents);
+}
+
+function openCalDay(dateStr) {
+  const dayEvents = calEvents.filter(e => e.date === dateStr);
+  const panel = document.getElementById('calDayPanel');
+  const parts = dateStr.split('-');
+  const displayDate = lang === 'zh' ? `${parts[0]}年${parseInt(parts[1])}月${parseInt(parts[2])}日` : `${parseInt(parts[2])}/${parseInt(parts[1])}/${parts[0]}`;
+
+  panel.innerHTML = `<div class="cal-day-panel">
+    <div class="cal-day-header">
+      <h4>${displayDate}</h4>
+      <button class="cal-day-close" onclick="document.getElementById('calDayPanel').innerHTML=''">&times;</button>
+    </div>
+    <div class="cal-day-input-row">
+      <input type="text" id="calEventInput" placeholder="${t('cal.addEvent')}" onkeydown="if(event.key==='Enter')addCalEvent('${dateStr}')">
+      <button class="todo-add-btn" onclick="addCalEvent('${dateStr}')">+</button>
+    </div>
+    <div class="cal-day-events">
+      ${dayEvents.length === 0 ? `<p class="todo-empty">${t('cal.noEvents')}</p>` :
+      dayEvents.map(ev => `<div class="cal-event-item">
+        <span class="cal-event-text" contenteditable="true" onblur="editCalEvent('${ev.id}', this.textContent)">${ev.text}</span>
+        <button class="todo-delete" onclick="deleteCalEvent('${ev.id}', '${dateStr}')">&times;</button>
+      </div>`).join('')}
+    </div>
+  </div>`;
+  setTimeout(() => document.getElementById('calEventInput')?.focus(), 50);
+}
+
+async function addCalEvent(dateStr) {
+  const input = document.getElementById('calEventInput');
+  const text = input.value.trim();
+  if (!text) return;
+  await api('/api/calendar', { method: 'POST', body: { date: dateStr, text } });
+  calEvents = await api('/api/calendar');
+  openCalDay(dateStr);
+  renderCalOnly();
+}
+
+async function editCalEvent(id, text) {
+  if (!text.trim()) return deleteCalEvent(id);
+  await api('/api/calendar/' + id, { method: 'PUT', body: { text: text.trim() } });
+  calEvents = await api('/api/calendar');
+}
+
+async function deleteCalEvent(id, dateStr) {
+  await api('/api/calendar/' + id, { method: 'DELETE' });
+  calEvents = await api('/api/calendar');
+  if (dateStr) openCalDay(dateStr);
+  renderCalOnly();
 }
 
 // =================== PROPERTIES ===================
