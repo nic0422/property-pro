@@ -4,28 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NicProperty - Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;align-items:center;justify-content:center;min-height:100vh}
-.login-box{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:48px 40px;width:400px;max-width:90vw}
-.login-box h1{font-size:24px;color:#1a3a5c;text-align:center;margin-bottom:8px}
-.login-box p.sub{text-align:center;color:#666;font-size:14px;margin-bottom:32px}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#ffffff;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.login-box{background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(108,92,231,.08);padding:48px 40px;width:400px;max-width:90vw}
+.login-box h1{font-size:26px;color:#2d2b3d;text-align:center;margin-bottom:8px;font-weight:800}
+.login-box p.sub{text-align:center;color:#8b85a0;font-size:14px;margin-bottom:32px;font-weight:500}
 .field{margin-bottom:20px}
-.field label{display:block;font-size:13px;color:#555;margin-bottom:6px;font-weight:500}
-.field input{width:100%;padding:10px 14px;border:1px solid #d0d5dd;border-radius:8px;font-size:14px;outline:none;transition:border .2s}
-.field input:focus{border-color:#1a3a5c}
-.btn{width:100%;padding:11px;background:#1a3a5c;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s}
-.btn:hover{background:#2a5a8c}
-.btn-outline{width:100%;padding:10px;background:#fff;color:#1a3a5c;border:1px solid #1a3a5c;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;margin-top:12px;transition:all .2s}
-.btn-outline:hover{background:#f0f4f8}
-.error{color:#e53e3e;font-size:13px;text-align:center;margin-top:12px;display:none}
-.success{color:#38a169;font-size:13px;text-align:center;margin-top:12px;display:none}
-.tabs{display:flex;border-bottom:2px solid #e2e8f0;margin-bottom:24px}
-.tab{flex:1;text-align:center;padding:10px;font-size:14px;font-weight:500;color:#999;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
-.tab.active{color:#1a3a5c;border-bottom-color:#1a3a5c}
+.field label{display:block;font-size:13px;color:#8b85a0;margin-bottom:6px;font-weight:600}
+.field input{width:100%;padding:11px 14px;border:1px solid #e8e5f0;border-radius:12px;font-size:14px;outline:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.field input:focus{border-color:#6c5ce7;box-shadow:0 0 0 3px rgba(108,92,231,.1)}
+.btn{width:100%;padding:12px;background:#6c5ce7;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 8px rgba(108,92,231,.25)}
+.btn:hover{background:#5a4bd1;box-shadow:0 4px 12px rgba(108,92,231,.35);transform:translateY(-1px)}
+.btn-outline{width:100%;padding:11px;background:#fff;color:#6c5ce7;border:1px solid #e8e5f0;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;margin-top:12px;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-outline:hover{background:#f5f3ff;border-color:#6c5ce7}
+.error{color:#ef4444;font-size:13px;text-align:center;margin-top:12px;display:none;font-weight:500}
+.success{color:#22c55e;font-size:13px;text-align:center;margin-top:12px;display:none;font-weight:500}
+.tabs{display:flex;border-bottom:2px solid #e8e5f0;margin-bottom:24px;gap:4px}
+.tab{flex:1;text-align:center;padding:11px;font-size:14px;font-weight:600;color:#8b85a0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;border-radius:8px 8px 0 0}
+.tab.active{color:#6c5ce7;border-bottom-color:#6c5ce7;background:#f5f3ff}
+.tab:hover{color:#2d2b3d}
 .form-section{display:none}
 .form-section.active{display:block}
-.hint{text-align:center;color:#999;font-size:12px;margin-top:20px;line-height:1.6}
+.hint{text-align:center;color:#8b85a0;font-size:12px;margin-top:20px;line-height:1.6;font-weight:500}
 </style>
 </head>
 <body>

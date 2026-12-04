@@ -75,7 +75,8 @@ const T = {
     'client.uncategorized': '未分类', 'client.property': '所属房产', 'client.clientCount': '个客户',
     'client.selectProperty': '选择房产',
     'client.deleteProperty': '删除这个房产', 'client.deletePropertyConfirm': '删除这个房产后，里面的客户会变成「未分类」。确定要删除吗？',
-    'client.whatsapp': 'WhatsApp 聊天'
+    'client.whatsapp': 'WhatsApp 聊天',
+    'todo.title': '待办事项', 'todo.add': '新增任务...', 'todo.empty': '没有待办事项，加一个吧 ✌️'
   },
   en: {
     subtitle: 'Property Match & Follow-up',
@@ -146,7 +147,8 @@ const T = {
     'client.uncategorized': 'Uncategorized', 'client.property': 'Property', 'client.clientCount': 'client(s)',
     'client.selectProperty': 'Select Property',
     'client.deleteProperty': 'Delete this property', 'client.deletePropertyConfirm': 'Clients under this property will become uncategorized. Delete anyway?',
-    'client.whatsapp': 'WhatsApp Chat'
+    'client.whatsapp': 'WhatsApp Chat',
+    'todo.title': 'To-Do List', 'todo.add': 'Add a task...', 'todo.empty': 'No tasks yet, add one ✌️'
   }
 };
 
@@ -268,45 +270,62 @@ async function renderDashboard() {
   if (stats.needFollowUp > 0) { badge.textContent = stats.needFollowUp; badge.style.display = ''; }
   else { badge.style.display = 'none'; }
 
+  const todos = await api('/api/todos');
+
   el.innerHTML = `
     <div class="stats">
-      <div class="stat-card clickable" onclick="navigateTo('properties')"><div class="label">${t('stat.properties')}</div><div class="value">${stats.totalProperties}</div></div>
-      <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="label">${t('stat.clients')}</div><div class="value">${stats.activeClients}</div></div>
-      <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="label">${t('stat.closed')}</div><div class="value success">${stats.closedClients}</div></div>
-      <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="label">${t('stat.followup')}</div><div class="value ${stats.needFollowUp > 0 ? 'danger' : ''}">${stats.needFollowUp}</div></div>
-      <div class="stat-card clickable" onclick="navigateTo('content')"><div class="label">${t('stat.content')}</div><div class="value warning">${stats.contentDraft}</div></div>
+      <div class="stat-card clickable" onclick="navigateTo('properties')"><div class="stat-icon">🏡</div><div class="stat-info"><div class="label">${t('stat.properties')}</div><div class="value">${stats.totalProperties}</div></div></div>
+      <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="stat-icon">💜</div><div class="stat-info"><div class="label">${t('stat.clients')}</div><div class="value">${stats.activeClients}</div></div></div>
+      <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="stat-icon">🎉</div><div class="stat-info"><div class="label">${t('stat.closed')}</div><div class="value success">${stats.closedClients}</div></div></div>
+      <div class="stat-card clickable" onclick="navigateTo('clients')"><div class="stat-icon">🔔</div><div class="stat-info"><div class="label">${t('stat.followup')}</div><div class="value ${stats.needFollowUp > 0 ? 'danger' : ''}">${stats.needFollowUp}</div></div></div>
+      <div class="stat-card clickable" onclick="navigateTo('content')"><div class="stat-icon">🎬</div><div class="stat-info"><div class="label">${t('stat.content')}</div><div class="value warning">${stats.contentDraft}</div></div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div class="chart-section">
-        <h3>${t('dash.pipeline')}</h3>
-        <div id="pipelineChart"></div>
+        <h3>📝 ${t('todo.title')}</h3>
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" placeholder="${t('todo.add')}" onkeydown="if(event.key==='Enter')addTodo()">
+          <button class="todo-add-btn" onclick="addTodo()">+</button>
+        </div>
+        <div id="todoList">
+          ${todos.length === 0 ? `<p class="todo-empty">${t('todo.empty')}</p>` :
+          todos.map(td => `<div class="todo-item ${td.done ? 'done' : ''}" data-id="${td.id}">
+            <input type="checkbox" ${td.done ? 'checked' : ''} onchange="toggleTodo('${td.id}', this.checked)">
+            <span class="todo-text" contenteditable="true" onblur="editTodo('${td.id}', this.textContent)">${td.text}</span>
+            <button class="todo-delete" onclick="deleteTodo('${td.id}')">&times;</button>
+          </div>`).join('')}
+        </div>
       </div>
       <div class="chart-section">
-        <h3>${t('dash.needFollow')}</h3>
+        <h3>⏰ ${t('dash.needFollow')}</h3>
         ${stats.needFollowUpList.length === 0 ? `<p style="color:var(--text-light);font-size:13px;padding:16px 0">${lang === 'zh' ? '今天没有需要跟进的客户 👍' : 'No follow-ups needed today 👍'}</p>` :
         `<ul class="dash-list">${stats.needFollowUpList.map(c => `<li class="clickable" onclick="navigateTo('clients')"><span>${c.name}</span>${statusTag(c.status)}</li>`).join('')}</ul>`}
       </div>
-      <div class="chart-section" style="grid-column:1/3">
-        <h3>${t('dash.recent')}</h3>
-        ${stats.recentClients.length === 0 ? `<p style="color:var(--text-light);font-size:13px">${t('empty.clients')}</p>` :
-        `<ul class="dash-list">${stats.recentClients.map(c => `<li class="clickable" onclick="navigateTo('clients')"><span>${c.name} · ${t('source.' + c.source)}</span><span>${statusTag(c.status)} <span style="color:var(--text-light);font-size:11px;margin-left:8px">${fmtDate(c.createdAt)}</span></span></li>`).join('')}</ul>`}
-      </div>
     </div>`;
+}
 
-  // Pipeline bar chart
-  const sb = stats.statusBreakdown;
-  const maxVal = Math.max(...Object.values(sb), 1);
-  const colors = { new: '#3182ce', 'sent-info': '#d69e2e', viewed: '#805ad5', considering: '#dd6b20', closed: '#38a169', lost: '#e53e3e' };
-  const chart = document.getElementById('pipelineChart');
-  chart.innerHTML = `<svg viewBox="0 0 400 180" style="width:100%;max-height:180px">
-    ${Object.entries(sb).map(([k, v], i) => {
-      const x = i * 65 + 10;
-      const h = (v / maxVal) * 100;
-      return `<rect x="${x}" y="${130 - h}" width="50" height="${h}" rx="4" fill="${colors[k]}" opacity="0.85"/>
-        <text x="${x + 25}" y="${145}" text-anchor="middle" font-size="10" fill="#718096">${t('cs.' + k)}</text>
-        <text x="${x + 25}" y="${125 - h}" text-anchor="middle" font-size="12" font-weight="600" fill="${colors[k]}">${v}</text>`;
-    }).join('')}
-  </svg>`;
+async function addTodo() {
+  const input = document.getElementById('todoInput');
+  const text = input.value.trim();
+  if (!text) return;
+  await api('/api/todos', { method: 'POST', body: { text } });
+  input.value = '';
+  renderDashboard();
+}
+
+async function toggleTodo(id, done) {
+  await api('/api/todos/' + id, { method: 'PUT', body: { done } });
+  renderDashboard();
+}
+
+async function editTodo(id, text) {
+  if (!text.trim()) return deleteTodo(id);
+  await api('/api/todos/' + id, { method: 'PUT', body: { text: text.trim() } });
+}
+
+async function deleteTodo(id) {
+  await api('/api/todos/' + id, { method: 'DELETE' });
+  renderDashboard();
 }
 
 // =================== PROPERTIES ===================

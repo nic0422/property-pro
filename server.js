@@ -133,6 +133,29 @@ function readUsers() {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
+// On startup: if APP_USERNAME and APP_PASSWORD env vars are set,
+// ensure that account exists (replace the demo account)
+if (process.env.APP_USERNAME && process.env.APP_PASSWORD) {
+  const users = readUsers();
+  const envUser = process.env.APP_USERNAME;
+  const envPass = process.env.APP_PASSWORD;
+  const existing = users.find(u => u.username === envUser);
+  if (!existing) {
+    const demoIdx = users.findIndex(u => u.username === 'demo');
+    if (demoIdx !== -1) {
+      users[demoIdx].username = envUser;
+      users[demoIdx].password = envPass;
+    } else {
+      users.push({ username: envUser, password: envPass, createdAt: new Date().toISOString() });
+    }
+    writeJSON('users.json', users);
+    console.log(`Account set from env: ${envUser}`);
+  } else {
+    existing.password = envPass;
+    writeJSON('users.json', users);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   const pathname = url.pathname;
@@ -336,6 +359,36 @@ const server = http.createServer(async (req, res) => {
       let items = readJSON('content.json');
       items = items.filter(i => i.id !== id);
       writeJSON('content.json', items);
+      return sendJSON(res, { ok: true });
+    }
+
+    // Todos
+    if (pathname === '/api/todos' && method === 'GET') {
+      return sendJSON(res, readJSON('todos.json'));
+    }
+    if (pathname === '/api/todos' && method === 'POST') {
+      const body = await parseBody(req);
+      const items = readJSON('todos.json');
+      const item = { id: genId(), text: body.text || '', done: false, createdAt: new Date().toISOString() };
+      items.push(item);
+      writeJSON('todos.json', items);
+      return sendJSON(res, item, 201);
+    }
+    if (pathname.startsWith('/api/todos/') && method === 'PUT') {
+      const id = pathname.split('/')[3];
+      const body = await parseBody(req);
+      const items = readJSON('todos.json');
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return sendError(res, 'Not found', 404);
+      items[idx] = { ...items[idx], ...body };
+      writeJSON('todos.json', items);
+      return sendJSON(res, items[idx]);
+    }
+    if (pathname.startsWith('/api/todos/') && method === 'DELETE') {
+      const id = pathname.split('/')[3];
+      let items = readJSON('todos.json');
+      items = items.filter(i => i.id !== id);
+      writeJSON('todos.json', items);
       return sendJSON(res, { ok: true });
     }
 
